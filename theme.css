@@ -1,0 +1,265 @@
+/* Mango leaf doctor — new UI theme
+   Add AFTER the existing <style> in index.html:
+   <link rel="stylesheet" href="theme.css">
+   Only restyles; no element/ID changes, so the existing JS keeps working. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Hind+Siliguri:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --ink: #1d2b1f;
+  --muted: #5f6b5f;
+  --line: #e3dccb;
+  --leaf: #2f6b3a;
+  --leaf-soft: #e4efe3;
+  --mango: #f2a516;
+  --mango-deep: #d9860b;
+  --bad: #b5472e;
+  --bad-soft: #fbe9e3;
+  --warn: #a86b00;
+  --warn-soft: #fdf2d8;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(29, 43, 31, .06), 0 8px 24px rgba(29, 43, 31, .06);
+}
+
+html, body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: 'Hind Siliguri', system-ui, sans-serif !important;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .figs b, .conf b {
+  font-family: 'Fraunces', Georgia, serif !important;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.band { background: transparent !important; border: 0 !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Header ---------- */
+header.band { padding: 56px 0 24px !important; }
+header .wrap {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+}
+header h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
+  line-height: 1.05; margin: 0 0 12px; font-weight: 700;
+}
+header h1 span { color: var(--leaf) !important; font-style: italic; }
+header p { color: var(--muted) !important; max-width: 520px; margin: 0; font-size: 1.05rem; }
+
+#status {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+  box-shadow: var(--shadow);
+  display: grid !important;
+  grid-template-columns: auto 1fr; column-gap: 10px; align-items: center;
+  flex: 0 0 auto !important; max-width: 100%;
+}
+#status #stTitle { color: var(--leaf) !important; font-weight: 600; font-size: .95rem; }
+#status #stTitle::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--mango); margin-right: 8px; vertical-align: middle;
+}
+#status.done #stTitle::before { background: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-soft); }
+#status #stText { color: var(--muted) !important; font-size: .8rem; white-space: nowrap; }
+#status .progrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+#status.done .progrow { display: none !important; }
+#status .prog { flex: 1; height: 4px !important; background: var(--line) !important; border-radius: 4px; overflow: hidden; }
+#status .prog i { background: var(--mango) !important; border-radius: 4px; }
+#status #pct { font-size: .75rem; color: var(--muted); }
+
+/* ---------- Main panels ---------- */
+main.band { padding: 8px 0 40px !important; }
+main .wrap {
+  display: grid !important; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: start;
+}
+.panel {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow);
+  padding: 22px !important;
+}
+
+#drop {
+  background: var(--leaf-soft) !important;
+  border: 2px dashed #a9c7a6 !important;
+  border-radius: 14px !important;
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+}
+#drop:hover { border-color: var(--leaf) !important; background: #d9e9d7 !important; }
+#drop.has { background: #eef2ea !important; border-style: solid !important; border-color: var(--line) !important; }
+#hint h2 { color: var(--ink) !important; font-size: 1.35rem !important; margin: 14px 0 4px; }
+#hint p { color: var(--muted) !important; }
+#hint svg { width: 72px; height: 72px; filter: drop-shadow(0 6px 10px rgba(47, 107, 58, .2)); }
+
+.tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+.btn, #pick, #again {
+  background: var(--leaf) !important; color: #fff !important;
+  border: 0 !important; border-radius: 999px !important;
+  padding: 11px 22px !important; font: 600 .95rem 'Hind Siliguri', sans-serif !important;
+  cursor: pointer; box-shadow: 0 4px 12px rgba(47, 107, 58, .25);
+  transition: transform .15s, background .15s;
+}
+.btn:hover, #pick:hover, #again:hover { background: #255830 !important; transform: translateY(-1px); }
+.btn:focus-visible, .seg button:focus-visible, #strip button:focus-visible, #drop:focus-visible {
+  outline: 3px solid var(--mango) !important; outline-offset: 2px;
+}
+.btn.alt, #again {
+  background: transparent !important; color: var(--leaf) !important;
+  border: 1.5px solid var(--leaf) !important; box-shadow: none; margin-top: 14px;
+}
+.btn.alt:hover, #again:hover { background: var(--leaf-soft) !important; }
+
+.seg {
+  display: inline-flex; background: var(--paper) !important; border: 1px solid var(--line) !important;
+  border-radius: 999px !important; padding: 3px; overflow: hidden;
+}
+.seg button {
+  background: transparent !important; color: var(--muted) !important; border: 0 !important;
+  border-radius: 999px !important; padding: 8px 16px !important; font: 500 .9rem 'Hind Siliguri', sans-serif !important;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--card) !important; color: var(--leaf) !important; box-shadow: var(--shadow); font-weight: 600 !important; }
+
+.tools label { color: var(--muted) !important; font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+input[type=range] { accent-color: var(--mango); }
+
+/* ---------- Results ---------- */
+#res > h2 {
+  font-family: 'Hind Siliguri', sans-serif !important; font-size: .78rem !important; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .12em; color: var(--muted) !important; margin: 0 0 10px;
+}
+#out .empty { color: var(--muted) !important; }
+#out .empty::before {
+  content: '🍃'; display: block; font-size: 2rem; margin-bottom: 8px;
+}
+
+#top { font-size: 2.2rem !important; margin: 0 !important; line-height: 1.1; }
+#top.ok { color: var(--leaf) !important; }
+#top.bad { color: var(--bad) !important; }
+#top.warn { color: var(--warn) !important; }
+#bn { color: var(--muted) !important; font-size: 1.1rem; margin-top: 2px; }
+
+.conf { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 14px; }
+.conf b { font-size: 1.8rem !important; color: var(--ink) !important; }
+.conf span { color: var(--muted) !important; font-size: .9rem; }
+
+#note {
+  background: var(--warn-soft) !important; color: #6e4700 !important;
+  border: 1px solid #f0d58f !important; border-radius: 12px !important;
+  padding: 10px 14px !important; font-size: .92rem;
+}
+
+.bars { list-style: none; padding: 0 !important; margin: 14px 0 !important; }
+.bars li {
+  display: grid !important; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 12px;
+  padding: 3px 0 !important; margin: 0 !important; min-height: 0 !important; color: var(--muted) !important; font-size: .9rem;
+}
+.bars li.win { color: var(--ink) !important; font-weight: 600; }
+.bars .t { height: 8px !important; background: #efe9db !important; border-radius: 8px !important; overflow: hidden; }
+.bars .t i { background: #b9cdb6 !important; border-radius: 8px !important; display: block; height: 100%; }
+.bars li.win .t i { background: var(--mango) !important; }
+.bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+
+.advice {
+  background: var(--leaf-soft) !important; border: 0 !important; border-left: 4px solid var(--leaf) !important;
+  border-radius: 12px !important; padding: 16px 18px !important; color: var(--ink) !important;
+}
+.advice h3 { font-size: 1.1rem !important; margin: 0 0 6px; color: var(--leaf) !important; }
+.advice p, .advice li { color: #334233 !important; }
+.advice ul { padding-left: 20px; margin: 8px 0 0; }
+.advice li { margin: 4px 0; }
+#time { color: var(--muted) !important; font-size: .8rem; margin-top: 12px; }
+
+/* ---------- Examples ---------- */
+#ex.band { padding: 32px 0 !important; }
+#ex h2 { font-size: 1.9rem !important; margin: 0 0 4px; }
+#ex .wrap > p { color: var(--muted) !important; margin: 0 0 20px; }
+#strip {
+  display: grid !important; grid-template-columns: repeat(8, 1fr) !important;
+  gap: 14px !important; overflow: visible !important;
+}
+#strip button {
+  background: var(--card) !important; border: 1px solid var(--line) !important;
+  border-radius: 14px !important; padding: 0 !important; overflow: hidden; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s, border-color .18s;
+  text-align: left; width: auto !important; min-width: 0 !important;
+}
+#strip button:hover { transform: translateY(-3px); border-color: var(--leaf) !important; box-shadow: 0 12px 28px rgba(29, 43, 31, .12); }
+#strip img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #fff; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+#strip span {
+  display: block; padding: 9px 11px !important; color: var(--ink) !important;
+  font: 600 .85rem 'Hind Siliguri', sans-serif !important; background: transparent !important;
+}
+
+/* ---------- About ---------- */
+#about.band {
+  background: var(--leaf) !important; color: #eef4ea !important;
+  margin-top: 24px; padding: 64px 0 !important;
+  border-radius: 32px 32px 0 0;
+}
+#about h2 { color: #fff !important; font-size: clamp(1.9rem, 4vw, 2.8rem) !important; max-width: 640px; line-height: 1.12; }
+#about .figs {
+  display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0;
+  border: 0 !important;
+}
+#about .figs > div {
+  background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 16px; padding: 18px !important;
+}
+#about .figs b { color: var(--mango) !important; font-size: 2.2rem !important; display: block; }
+#about .figs span { color: #cfdccb !important; font-size: .88rem; }
+#about .steps { counter-reset: s; list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+#about .steps li {
+  counter-increment: s; background: rgba(0, 0, 0, .12) !important; border-radius: 16px; padding: 18px !important;
+  border: 0 !important;
+}
+#about .steps li::before {
+  content: counter(s, decimal-leading-zero); font-family: 'Fraunces', serif; color: var(--mango);
+  font-size: .95rem; font-weight: 700; display: block; margin-bottom: 6px;
+}
+#about .steps h3 { color: #fff !important; font-size: 1.15rem !important; margin: 0 0 4px; }
+#about .steps p { color: #cfdccb !important; font-size: .9rem; margin: 0; }
+#about p, #about li { color: #d8e4d4 !important; }
+#about a { color: var(--mango) !important; }
+#about .cred { display: flex; flex-wrap: wrap; gap: 6px 18px; color: #cfdccb !important; font-size: .88rem; margin-top: 28px; }
+#about .disc { color: #a9bca5 !important; font-size: .82rem; }
+
+#toast {
+  background: var(--ink) !important; color: #fff !important; border-radius: 999px !important;
+  font-family: 'Hind Siliguri', sans-serif !important;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 980px) {
+  #strip { grid-template-columns: repeat(4, 1fr) !important; }
+}
+
+@media (max-width: 820px) {
+  main .wrap { grid-template-columns: 1fr; }
+  #about .figs { grid-template-columns: repeat(2, 1fr); }
+  header .wrap { align-items: flex-start; }
+  #status { min-width: 0; width: 100%; border-radius: 16px !important; }
+  .bars li { grid-template-columns: 110px 1fr 46px; }
+  #status #stText { white-space: normal; }
+}
+
+@media (max-width: 480px) {
+  #strip { grid-template-columns: repeat(2, 1fr) !important; }
+  #about .figs { grid-template-columns: 1fr 1fr; }
+  .panel { padding: 16px !important; }
+}
+
+/* drag-over state (set by the app while a file is dragged over the drop zone) */
+#drop.over { border: 2px solid var(--mango) !important; background: #fff6e0 !important; box-shadow: 0 0 0 5px rgba(242, 165, 22, .25); }
